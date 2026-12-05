@@ -110,7 +110,29 @@ def main():
     #    and demonstrate the updated traversal.
 
     print("\n=== BFS TRAVERSAL ===")
-    print("TODO: Perform and explain BFS traversal.")
+
+    # Select Emergency as the starting department.
+    start = "Emergency"
+
+    # BFS visits immediate connections before moving
+    # to departments that are further away.
+    print("Starting department:", start)
+    print("Original traversal:", bfs(graph, start))
+
+    # Add Hospice as a new department in the EMR system.
+    graph["Hospice"] = ["Social Work"]
+
+    # Connect Social Work to Hospice in both directions.
+    graph["Social Work"].append("Hospice")
+
+    print("\n=== UPDATED GRAPH STRUCTURE ===")
+
+    # Display the updated EMR graph.
+    for node, neighbors in graph.items():
+        print(node, ":", neighbors)
+
+    # Perform BFS again to include the new department.
+    print("\nUpdated traversal:", bfs(graph, start))
 
     # ===============================
     # TODO (Student): EDGE CASES
