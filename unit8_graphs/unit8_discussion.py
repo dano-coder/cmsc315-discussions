@@ -1,3 +1,4 @@
+
 """
 ===========================================================
 UNIT 8 DISCUSSION: BREADTH-FIRST SEARCH (BFS)
@@ -33,7 +34,34 @@ def bfs(graph, start):
     - How BFS differs from depth-first traversal.
     """
 
-    pass
+    # Return an empty list if the starting node does not exist.
+    if start not in graph:
+        return []
+
+    # Track departments that have already been visited.
+    visited = {start}
+
+    # A queue allows BFS to visit departments in FIFO order.
+    queue = deque([start])
+
+    # Store the order in which departments are visited.
+    order = []
+
+    while queue:
+
+        # Remove the first department from the queue.
+        node = queue.popleft()
+        order.append(node)
+
+        # Add unvisited neighbors for later exploration.
+        for neighbor in graph[node]:
+            if neighbor not in visited:
+                visited.add(neighbor)
+                queue.append(neighbor)
+
+    # BFS explores level by level, while DFS explores
+    # individual paths before returning to other connections.
+    return order
 
 
 def main():
@@ -50,8 +78,24 @@ def main():
     # 4. Clearly display the graph structure.
     # 5. Use comments to explain what the nodes and edges represent.
 
+    # Nodes represent departments within a medical EMR system.
+    # Edges represent connections between departments that
+    # share patient information.
+
+    graph = {
+        "Emergency": ["Radiology", "Laboratory"],
+        "Radiology": ["Emergency", "Laboratory", "Inpatient"],
+        "Laboratory": ["Emergency", "Radiology", "Pharmacy"],
+        "Inpatient": ["Radiology", "Social Work"],
+        "Pharmacy": ["Laboratory", "Social Work"],
+        "Social Work": ["Inpatient", "Pharmacy"]
+    }
+
     print("\n=== GRAPH STRUCTURE ===")
-    print("TODO: Create and display a graph.")
+
+    # Display each department and its connected departments.
+    for node, neighbors in graph.items():
+        print(node, ":", neighbors)
 
     # ===============================
     # TODO (Student): BFS TRAVERSAL
@@ -85,7 +129,6 @@ def main():
 
     print("\n=== EDGE CASE TESTS ===")
     print("TODO: Demonstrate and explain edge cases.")
-
 
 
 if __name__ == "__main__":
