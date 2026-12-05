@@ -150,7 +150,28 @@ def main():
     # Explain what happens in each case.
 
     print("\n=== EDGE CASE TESTS ===")
-    print("TODO: Demonstrate and explain edge cases.")
+
+    # Edge Case 1: Search for a department that does not exist.
+    print("\nEdge Case 1: Missing department")
+    print("Starting department: Cardiology")
+    print("Expected result: []")
+    print("Actual result:", bfs(graph, "Cardiology"))
+
+    # BFS returns an empty list because Cardiology
+    # does not exist in the graph.
+    print("Explanation: The department does not exist.")
+
+    # Edge Case 2: Perform BFS on an empty EMR graph.
+    print("\nEdge Case 2: Empty graph")
+
+    empty_graph = {}
+
+    print("Expected result: []")
+    print("Actual result:", bfs(empty_graph, "Emergency"))
+
+    # BFS returns an empty list because there are
+    # no departments available to visit.
+    print("Explanation: The graph contains no departments.")
 
 
 if __name__ == "__main__":
